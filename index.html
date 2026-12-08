@@ -3,131 +3,210 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dreamlabs — Cooking up a cure to pediatric cancer</title>
+<title>Dreamlabs — Together, we're cooking up a cure</title>
 <meta name="description" content="Dreamlabs is a Grade 11 DECA team at The Woodlands Secondary School in Mississauga, raising $10,000 for the National Pediatric Cancer Foundation through the DECA Social Impact Leader of Tomorrow Challenge.">
 <style>
-:root{--primary:#E96B3C;--accent:#FFC928;--ink:#222;--muted:#555}
+:root{--primary:#E96B3C;--accent:#FFC928;--ink:#1f2937;--muted:#5b6470;--line:#e8e6e1;--soft:#FFF8E6}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
 a{color:var(--primary)}
-header{background:var(--primary);color:#fff;padding:1rem 1.25rem}
-header .wrap,main,footer .wrap{max-width:820px;margin:0 auto}
-nav a{color:#fff;margin-right:1rem;font-weight:600}
-.hero{padding:3rem 1.25rem 2.5rem;background:var(--accent)}
-.hero h1{font-size:2.6rem;margin:0 0 .25rem}
-.hero p{font-size:1.25rem;margin:.25rem 0}
-.goal{background:#fff;border:2px solid var(--primary);border-radius:12px;padding:1rem 1.25rem;margin-top:1.5rem}
-.goal strong{font-size:1.5rem;color:var(--primary)}
-main{padding:0 1.25rem 2rem}
-section{padding-top:2rem}
-h2{color:var(--primary);margin-bottom:.25rem}
-h3{margin-bottom:.25rem}
-ul{padding-left:1.25rem}
-.btn{display:inline-block;background:var(--primary);color:#fff;padding:.6rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700;margin:.4rem .5rem .4rem 0}
-.btn.alt{background:#fff;color:var(--primary);border:2px solid var(--primary)}
-footer{background:#222;color:#fff;padding:1.5rem 1.25rem}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+/* Sticky header, NPCF-style: slim, white, thin divider */
+header.site{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:1rem;padding:.7rem 1.25rem}
+.logo{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+.logo .sun{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--accent) 0 25%,var(--primary) 0 50%,#f4a259 0 75%,var(--accent) 0);flex:none}
+nav.main{margin-left:auto;display:flex;gap:1.1rem;align-items:center}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+nav.main a.active{color:var(--primary);border-bottom:2px solid var(--primary)}
+.btn{display:inline-block;background:var(--primary);color:#fff;padding:.8rem 1.6rem;border-radius:12px;text-decoration:none;font-weight:700;border:2px solid var(--primary);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(233,107,60,.35)}
+.btn.alt{background:#fff;color:var(--primary)}
+.btn.alt:hover{background:#FFF3E6}
+.btn.small{padding:.5rem 1rem;font-size:.9rem}
+main{max-width:1100px;margin:0 auto}
+section{padding:4.5rem 1.25rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:800;color:var(--primary);text-align:center}
+h2{font-size:2rem;line-height:1.2;text-align:center;margin:.4rem 0 1rem}
+.lede{max-width:640px;margin:0 auto;text-align:center;color:var(--muted);font-size:1.1rem}
+/* Hero: image-led, like NPCF, with the headline as the focal point */
+.hero{background:var(--soft);text-align:center;padding:3.5rem 1.25rem 4rem}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:.5rem auto;max-width:820px}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero p.sub{font-size:1.25rem;color:var(--muted);max-width:640px;margin:0 auto 1.5rem}
+.hero .cta-row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.hero figure{margin:2.5rem auto 0;max-width:980px}
+.hero img{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.hero figcaption{color:var(--muted);font-size:.9rem;margin-top:.6rem}
+/* Progress card, NPCF-style thin bar */
+.progress-card{max-width:640px;margin:2.5rem auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.25rem 1.5rem;text-align:left;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.progress-card .nums{display:flex;justify-content:space-between;font-weight:700}
+.progress-card .nums span:last-child{color:var(--muted);font-weight:600}
+.bar{height:10px;background:#eee;border-radius:999px;overflow:hidden;margin:.7rem 0 .4rem}
+.bar i{display:block;height:100%;width:10%;background:var(--primary);border-radius:999px}
+.tag{display:inline-block;background:var(--accent);border-radius:999px;padding:.1rem .6rem;font-size:.8rem;font-weight:700}
+/* Cards and grids */
+.grid{display:grid;gap:1.25rem;margin-top:2rem}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.5rem;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.card .num{font-size:2rem;font-weight:800;color:var(--primary)}
+.card h3{margin:.2rem 0 .4rem}
+.card p{margin:0;color:var(--muted)}
+.stat{font-size:2.2rem;font-weight:800;color:var(--primary);text-align:center}
+.stat-label{text-align:center;color:var(--muted)}
+/* Photo placeholders: clearly marked for the team to replace */
+.photo-slot{border:2px dashed #d8c9a3;background:#FFFDF4;border-radius:16px;padding:2.5rem 1.5rem;text-align:center;color:var(--muted)}
+.photo-slot strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.5rem}
+.chips li{list-style:none;background:#FFF3E6;border:1px solid #f5d9c2;border-radius:999px;padding:.4rem .9rem;font-weight:600}
+ul.plain{list-style:none;padding:0}
+ul.plain li{padding:.35rem 0}
+.timeline{max-width:640px;margin:2rem auto 0}
+.timeline li{display:flex;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);list-style:none}
+.timeline strong{min-width:5.5rem;color:var(--primary)}
+footer{background:#222;color:#ddd;padding:3rem 1.25rem 2rem}
+footer .wrap{max-width:1100px}
 footer a{color:var(--accent)}
-small{color:var(--muted)}
+footer h3{color:#fff;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.foot-bottom{border-top:1px solid #444;margin-top:2rem;padding-top:1rem;font-size:.85rem;color:#999}
+.fade{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:760px){
+  nav.main a:not(.btn){display:none}
+  section{padding:3rem 1.25rem}
+  .grid.two,.grid.three,.grid.four,.foot-grid{grid-template-columns:1fr}
+  .hero .cta-row .btn{width:100%}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap"><strong>Dreamlabs</strong><nav><a href="#about">About</a><a href="#fundraising">Fundraising</a><a href="#social">Social</a><a href="#video">Final video</a><a href="#outreach">Outreach</a></nav></div></header>
+<header class="site"><div class="wrap">
+<a class="logo" href="#top"><span class="sun" aria-hidden="true"></span>Dreamlabs</a>
+<nav class="main" aria-label="Main">
+<a href="#impact">Our impact</a><a href="#why">Why it matters</a><a href="#approach">Our approach</a><a href="#video">Final video</a>
+<a class="btn small" href="https://give.nationalpcf.org/team/868744">Donate</a>
+</nav></div></header>
 
-<div class="hero"><div class="wrap">
-<h1>Dreamlabs</h1>
-<p><strong>Cooking up a cure to pediatric cancer.</strong></p>
-<p>A DECA Social Impact Leader of Tomorrow Challenge campaign for the National Pediatric Cancer Foundation (NPCF).</p>
-<div class="goal"><strong>$10,000 goal</strong><br>20-day fundraising sprint · Mississauga, Ontario · Due Jan 8</div>
-<p><a class="btn" href="https://give.nationalpcf.org/team/868744">Donate to Dreamlabs</a><a class="btn alt" href="https://give.nationalpcf.org/campaign/decas-social-impact-leader-of-tomorrow-challenge/c501576/search?type=team">See the challenge leaderboard</a><a class="btn alt" href="https://www.instagram.com/dreamlabs_43">Instagram: @dreamlabs_43</a></p>
-</div></div>
+<main id="top">
+<!-- 01 — HERO -->
+<section class="hero fade">
+<p class="eyebrow">DECA × National Pediatric Cancer Foundation</p>
+<h1>Together, we're <em>cooking up a cure.</em></h1>
+<p class="sub">A student-led campaign supporting pediatric cancer research.</p>
+<div class="cta-row">
+<a class="btn" href="https://give.nationalpcf.org/team/868744">Support Our Campaign</a>
+<a class="btn alt" href="#why">Our Mission</a>
+</div>
+<figure>
+<img src="assets/hero-cooking.webp" alt="Illustration of students cooking together in a bright kitchen" width="1600" height="800">
+<figcaption>Custom illustration in our brand colours — replace with a team photo when you have one.</figcaption>
+</figure>
+</section>
 
-<main>
-<section id="about">
-<h2>About the campaign</h2>
-<p>We are a Grade 11 DECA team at The Woodlands Secondary School in Mississauga. Through the DECA Social Impact Leader of Tomorrow Challenge, we are raising funds for the National Pediatric Cancer Foundation — and telling the story of why pediatric cancer research matters.</p>
-<p><strong>Timeline</strong></p>
-<ul>
-<li><strong>Dec 7:</strong> Finalize branding</li>
-<li><strong>Dec 8:</strong> Launch Instagram account and crowdfunding source</li>
-<li><strong>Dec 31:</strong> Start final video</li>
-<li><strong>Jan 8:</strong> Due</li>
+<!-- 02 — OUR IMPACT -->
+<section id="impact" class="fade">
+<p class="eyebrow">02 — Our impact</p>
+<h2>$10,000 goal</h2>
+<p class="lede">Every dollar we raise helps fund lifesaving research to find safer, more effective treatments for childhood cancer.</p>
+<div class="progress-card">
+<div class="nums"><span>$1,000 raised</span><span>Goal: $10,000</span></div>
+<div class="bar" role="img" aria-label="Illustrative progress bar: 10 percent of the $10,000 goal"><i></i></div>
+<p style="margin:0"><span class="tag">Illustrative</span> <small>This bar is a placeholder, not live fundraising data — update the raised amount and bar width with the live total from our NPCF page.</small></p>
+<p style="margin:.8rem 0 0"><a href="https://give.nationalpcf.org/team/868744">See the live total on our NPCF team page →</a></p>
+</div>
+<div class="grid three">
+<div><p class="stat">43</p><p class="stat-label">children are diagnosed with cancer each day in the US — the challenge honours that number with a $43 minimum fundraising milestone</p></div>
+<div><p class="stat">$10,000</p><p class="stat-label">our sponsorship fundraising target for this 20-day sprint</p></div>
+<div><p class="stat">Jan 8</p><p class="stat-label">campaign due date — final video starts Dec 31</p></div>
+</div>
+<div class="grid two" style="margin-top:1.25rem">
+<div class="photo-slot"><strong>Team photograph</strong><br>Placeholder — add a photo of the Dreamlabs team here.</div>
+<div class="photo-slot"><strong>Fundraising in action</strong><br>Placeholder — add photos from fundraising activities as the campaign progresses.</div>
+</div>
+</section>
+
+<!-- 03 — WHY IT MATTERS -->
+<section id="why" class="fade" style="background:#FFF8E6">
+<p class="eyebrow">03 — Why it matters</p>
+<h2>The story behind the cause</h2>
+<p class="lede">Pediatric cancer is the #1 cause of death by disease in children. Together, we must change that. We are a group of dedicated DECA students working together to support the National Pediatric Cancer Foundation — by combining our efforts, we can make a bigger impact than any of us could alone.</p>
+<div class="card" style="max-width:640px;margin:2rem auto 0">
+<h3>Our story — for the team to finish</h3>
+<p>We haven't written our personal story yet. Add a few lines here about why this cause matters to us — a moment, a person, or a reason that made us choose pediatric cancer research — and, if we have one, a short quote from a family affected.</p>
+</div>
+<p class="lede" style="margin-top:2rem"><strong>About the challenge.</strong> Teams of up to four create innovative cause-marketing campaigns that raise funds and awareness for NPCF. The top three teams are recognized on DECA Direct Online and on stage at DECA's International Career Development Conference (ICDC) in Atlanta, GA, and each receives a travel stipend. Prizes: 1st place $2,000, 2nd place $750, 3rd place $500.</p>
+<ul class="timeline">
+<li><strong>Dec 7</strong><span>Finalize branding</span></li>
+<li><strong>Dec 8</strong><span>Launch Instagram account and crowdfunding source</span></li>
+<li><strong>Dec 31</strong><span>Start final video</span></li>
+<li><strong>Jan 8</strong><span>Campaign due</span></li>
 </ul>
 </section>
 
-<section id="fundraising">
-<h2>How we're raising $10,000</h2>
-<ul>
-<li>Corporate sponsorships — we are seeking $1,000–$5,000 sponsorships from local businesses and community organizations</li>
-<li>Crowdfunding — donate on <a href="https://give.nationalpcf.org/team/868744">our NPCF team fundraising page</a> (also linked in our Instagram bio)</li>
-<li>$1–2 per share — ask people to donate $1–2 per share, with a cap on max donations</li>
-<li>Milestones with incentives — for example, a pie-in-the-face if we reach $1,000</li>
-<li>Advice from people who have done this before</li>
-</ul>
-<p><small>One question we're working through honestly: why would companies or donors trust a student team with their money? Our answer is transparency — donations go through NPCF's campaign page, under our name, and we show our work and results.</small></p>
-</section>
-
-<section id="social">
-<h2>Social media</h2>
-<p>Follow us at <a href="https://www.instagram.com/dreamlabs_43">@dreamlabs_43</a> on Instagram.</p>
-<h3>Reel ideas</h3>
-<ul>
-<li>NPCF facts, statistics and impact numbers</li>
-<li>Day in the life of our team</li>
-<li>Storytelling and patient stories</li>
-<li>Interviews and testimonials from families affected</li>
-<li>Behind the scenes of the planning process</li>
-<li>Funny, relatable videos</li>
-<li>Challenges — cook-off, hot wing challenge, and more</li>
-</ul>
-<h3>Other ideas</h3>
-<ul>
-<li>Countdown to deadlines</li>
-<li>Sharing stories from similar fundraisers, showing proof it works</li>
-<li>Live streams (cook-offs)</li>
-<li>Community involvement — collabs with other accounts and community members</li>
-<li>Posting a video or photo of us cooking a meal or baking — the cooking theme</li>
+<!-- 04 — OUR APPROACH -->
+<section id="approach" class="fade">
+<p class="eyebrow">04 — Our approach</p>
+<h2>How we're making it happen</h2>
+<div class="grid four">
+<div class="card"><p class="num">01</p><h3>Corporate sponsorships</h3><p>Seeking $1,000–$5,000 sponsorships from local businesses and community organizations, starting with 50 prospects — Mississauga businesses first, then POGO-listed donors and family foundations.</p></div>
+<div class="card"><p class="num">02</p><h3>Community fundraising</h3><p>Donations through our NPCF team page, $1–2 per share with a cap on max donations, and milestones with incentives — like a pie-in-the-face if we reach $1,000.</p></div>
+<div class="card"><p class="num">03</p><h3>Social media</h3><p>Reels and posts on <a href="https://www.instagram.com/dreamlabs_43">@dreamlabs_43</a>: NPCF facts and impact numbers, day-in-the-life, patient stories, interviews, behind the scenes, and cooking challenges.</p></div>
+<div class="card"><p class="num">04</p><h3>Community events</h3><p>Cook-offs, hot wing challenges, live streams, and collabs with other accounts and community members — the cooking theme, out in the open.</p></div>
+</div>
+<ul class="chips">
+<li>NPCF facts &amp; statistics</li><li>Day in the life</li><li>Patient stories</li><li>Interviews &amp; testimonials</li><li>Behind the scenes</li><li>Cook-offs</li><li>Countdowns</li><li>Live streams</li>
 </ul>
 </section>
 
-<section id="video">
-<h2>The final video — 7–10 minutes</h2>
-<ol>
-<li><strong>Storytelling:</strong> narrative arc, NPCF facts and why this matters, personal narrative</li>
-<li><strong>Presentation of our fundraiser:</strong> what we did, results, why we are good</li>
-<li><strong>Creative elements:</strong> B-roll, soundtrack, voiceover, graphics, transitions</li>
-<li><strong>Editing and post-production:</strong> software, roles, feedback</li>
-<li><strong>Video presentation:</strong> framing the video, practice, final checklist</li>
-<li><strong>Distribution / presentation:</strong> where to submit, presenting the video at NPCF, final checklist</li>
-</ol>
+<!-- Final video -->
+<section id="video" class="fade" style="padding-top:0">
+<p class="eyebrow">Our final video</p>
+<h2>7–10 minutes, telling the whole story</h2>
+<div class="grid three">
+<div class="card"><h3>Storytelling</h3><p>Narrative arc, NPCF facts and why this matters, personal narrative.</p></div>
+<div class="card"><h3>Our fundraiser</h3><p>What we did, the results, and why we are good at this.</p></div>
+<div class="card"><h3>Creative elements</h3><p>B-roll, soundtrack, voiceover, graphics, and transitions.</p></div>
+<div class="card"><h3>Editing</h3><p>Software, roles, and feedback rounds.</p></div>
+<div class="card"><h3>Presentation</h3><p>Framing the video, practice, and a final checklist.</p></div>
+<div class="card"><h3>Distribution</h3><p>Where to submit, presenting the video at NPCF, final checklist.</p></div>
+</div>
+<p class="lede" style="margin-top:2rem">Other teams in the challenge: <a href="https://www.instagram.com/dreambeyonddiagnosis">@dreambeyonddiagnosis</a> · <a href="https://www.instagram.com/mission43.whs.npcf">@mission43.whs.npcf</a> · <a href="https://give.nationalpcf.org/campaign/decas-social-impact-leader-of-tomorrow-challenge/c501576/search?type=team">full leaderboard</a></p>
 </section>
 
-<section id="outreach">
-<h2>Outreach — a 20-day sprint</h2>
-<p>We built a prospect list of 50 companies, foundations and local businesses to approach, starting with locally accessible Mississauga businesses and organizations with a direct community-giving route. The first 10 are our highest priority.</p>
-<ul>
-<li><strong>Priority 1:</strong> Locally accessible Mississauga businesses and organizations</li>
-<li><strong>Priority 2:</strong> POGO-listed corporations and organizations with a pediatric cancer donation record</li>
-<li><strong>Priority 3:</strong> POGO-listed family foundations, families and individual philanthropists</li>
-<li><strong>Priority 4:</strong> Connector organizations — NPCF, POGO and DECA Canada</li>
-</ul>
-<p><strong>Follow-up cadence:</strong> Day 1 — first emails to Priority 1 and 2 · Day 3 — call Priority 1 and confirm receipt · Day 7 — follow up with anyone who replied · Day 10 — first emails to Priority 3 and 4 · Day 14 — re-contact non-responders with an update on money raised · Day 17 — send the video to prospects and ask for a final donation · Day 20 — thank-you messages and confirmations.</p>
-<p><small>Suggested asks in our outreach plan are opening asks, not confirmed donations. Before any outreach we verify each prospect's current contact route on its official website.</small></p>
-</section>
-
-<section>
-<h2>Other teams in the challenge</h2>
-<p>See the full leaderboard on NPCF's campaign page, and a couple of fellow teams on Instagram:</p>
-<ul>
-<li><a href="https://www.instagram.com/dreambeyonddiagnosis">@dreambeyonddiagnosis</a></li>
-<li><a href="https://www.instagram.com/mission43.whs.npcf">@mission43.whs.npcf</a></li>
-</ul>
+<!-- 05 — GET INVOLVED -->
+<section id="involved" class="fade" style="background:var(--primary);color:#fff;text-align:center">
+<p class="eyebrow" style="color:var(--accent)">05 — Get involved</p>
+<h2 style="color:#fff">Every contribution matters.</h2>
+<p class="lede" style="color:#ffe9dd">Donate to our team — it's quick, secure, and goes directly to a great cause. Or spread the word by sharing our page.</p>
+<div class="cta-row" style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+<a class="btn" style="background:#fff;color:var(--primary);border-color:#fff" href="https://give.nationalpcf.org/team/868744">Support Our Campaign</a>
+<a class="btn alt" style="background:transparent;color:#fff;border-color:#fff" href="https://www.instagram.com/dreamlabs_43">Instagram: @dreamlabs_43</a>
+</div>
 </section>
 </main>
 
-<footer><div class="wrap">
-<p><strong>Dreamlabs</strong> — Cooking up a cure to pediatric cancer.<br>
-DECA × National Pediatric Cancer Foundation · The Woodlands Secondary School, Mississauga<br>
-<a href="https://www.instagram.com/dreamlabs_43">Instagram: @dreamlabs_43</a> · <a href="https://give.nationalpcf.org/campaign/decas-social-impact-leader-of-tomorrow-challenge/c501576/search?type=team">NPCF challenge leaderboard</a></p>
-</div></footer>
+<footer>
+<div class="wrap">
+<div class="foot-grid">
+<div><h3>Dreamlabs</h3><p>Cooking up a cure to pediatric cancer.<br>Grade 11 DECA team, The Woodlands Secondary School, Mississauga, Ontario.</p></div>
+<div><h3>Follow us</h3><p><a href="https://www.instagram.com/dreamlabs_43">Instagram: @dreamlabs_43</a><br><a href="https://give.nationalpcf.org/team/868744">Donate on our NPCF team page</a><br><a href="https://give.nationalpcf.org/campaign/decas-social-impact-leader-of-tomorrow-challenge/c501576/search?type=team">Challenge leaderboard</a></p></div>
+<div><h3>Partners</h3><p>Beneficiary: National Pediatric Cancer Foundation (NPCF).<br>Challenge host: DECA — Social Impact Leader of Tomorrow Challenge.<br>With thanks to the Pediatric Oncology Group of Ontario (POGO) donor community.</p></div>
+</div>
+<p class="foot-bottom">Dreamlabs is a student campaign. Donations go through the National Pediatric Cancer Foundation's campaign page. NPCF is a 501(c)(3) tax-exempt organization; donations are tax-deductible within the guidelines of U.S. law.</p>
+</div>
+</footer>
+<script>
+// Subtle fade-in on scroll, and active nav state. Respects reduced motion via CSS.
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('nav.main a[href^="#"]')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+addEventListener('scroll',()=>{let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s});links.forEach(a=>a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id))},{passive:true});
+</script>
 </body>
 </html>
